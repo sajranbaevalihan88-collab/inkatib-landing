@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ИНКАТиБ — День открытых дверей · Инновационный колледж АйТи и бизнеса</title>
+    <meta
+      name="description"
+      content="Анимированная презентация-лендинг Инновационного колледжа АйТи и бизнеса (ИНКАТиБ), г. Манас, Кыргызстан."
+    />
+    <link rel="icon" type="image/png" href="assets/logo-globe.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Onest:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-chrome="dark">
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Theatre Split Opening Curtain -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-panel preloader-panel--top"></div>
+      <div class="preloader-panel preloader-panel--bottom"></div>
+      <div class="preloader-center" id="preloaderCenter">
+        <img src="assets/logo-globe.png" alt="" />
+        <span>ИНКАТиБ · г. Манас</span>
+      </div>
+    </div>
+
+    <!-- Custom Magnetic Cursor Follower (Desktop only) -->
+    <div class="cursor-follower" id="cursorFollower" aria-hidden="true">
+      <span id="cursorLabel"></span>
+    </div>
+
+    <!-- Minimal Floating Corner Mark & Chapter Rail (Zero Toolbar Clutter) -->
+    <a href="#ch-01" class="corner-brand" id="cornerBrand" aria-label="В начало">
+      <img src="assets/logo-globe.png" alt="ИНКАТиБ" />
+      <span>ИНКАТиБ</span>
+    </a>
+
+    <div class="corner-folio" aria-live="polite">
+      <span id="folioNum">01</span>
+      <em>/</em>
+      <span>13</span>
+    </div>
+
+    <nav class="chapter-rail" id="chapterRail" aria-label="Навигация по разделам"></nav>
+
+    <main id="smooth-content">
+      <!-- ==================== 01 · ОТКРЫТИЕ (PORTAL EXPANSION) ==================== -->
+      <section class="chapter ch-01" id="ch-01" data-chapter="01" data-title="Открытие" data-chrome="dark">
+        <canvas class="globe-canvas" id="globeCanvas" aria-hidden="true"></canvas>
+
+        <div class="ch01-stage">
+          <div class="ch01-heading">
+            <p class="eyebrow hero-reveal">День открытых дверей</p>
+            <h1 class="ch01-title">
+              <span class="mask-line"><span class="hero-line ch01-split-left">Твоё будущее</span></span>
+              <span class="mask-line"><em class="hero-line ch01-split-right">начинается здесь</em></span>
+            </h1>
+          </div>
+
+          <!-- Expanding Architectural Portal (Real College Facade) -->
+          <div class="ch01-portal" id="heroPortal">
+            <img
+              src="assets/campus-facade.jpg"
+              alt="Здание Инновационного колледжа АйТи и бизнеса (IT RUN Academy)"
+              id="heroPortalImg"
+            />
+            <div class="ch01-portal-shade"></div>
+            <div class="ch01-portal-caption" id="heroPortalCaption">
+              <img src="assets/logo-globe.png" alt="" />
+              <div>
+                <strong>Инновационный колледж АйТи и бизнеса</strong>
+                <span>г. Манас, Кыргызстан · Кампус IT RUN Academy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ch01-scroll-whisper" id="heroWhisper">
+            <span>Листайте вниз</span>
+            <i></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 02 · ПОЧЕМУ ИННОВАЦИОННЫЙ (SCRUB WORDS + STICKY STACK) ==================== -->
+      <section class="chapter ch-02" id="ch-02" data-chapter="02" data-title="Почему «Инновационный»?" data-chrome="light">
+        <div class="container">
+          <div class="ch02-intro">
+            <p class="eyebrow">Философия обучения</p>
+            <h2 class="section-display">
+              Почему <em>«Инновационный»?</em>
+            </h2>
+            <p class="scrub-text" data-scrub-words>
+              Инновационность — не слово в названии, а конкретный подход к обучению, где каждое занятие приближает к реальной профессии.
+            </p>
+          </div>
+
+          <div class="stack-deck">
+            <article class="stack-card" style="--stack-i: 0">
+              <div class="stack-card-left">
+                <span class="stack-roman">I</span>
+                <h3>Практика опережает теорию</h3>
+                <p>Вместо конспектов — живая разработка, проектирование интерфейсов и решение прикладных задач с первых недель.</p>
+              </div>
+              <div class="stack-card-art" aria-hidden="true">
+                <svg viewBox="0 0 220 140" class="kinetic-svg">
+                  <circle cx="70" cy="70" r="44" class="svg-orbit" />
+                  <circle cx="136" cy="70" r="44" class="svg-orbit svg-orbit--accent" />
+                  <circle cx="103" cy="70" r="5" fill="#d94826" class="svg-pulse" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="stack-card" style="--stack-i: 1">
+              <div class="stack-card-left">
+                <span class="stack-roman">II</span>
+                <h3>Актуальный технологический стек</h3>
+                <p>Инструменты и языки, на которых сегодня строятся веб-сервисы, мобильные продукты, аналитика и цифровой бизнес.</p>
+              </div>
+              <div class="stack-card-art" aria-hidden="true">
+                <svg viewBox="0 0 220 140" class="kinetic-svg">
+                  <rect x="38" y="34" width="144" height="72" rx="4" class="svg-orbit" />
+                  <line x1="38" y1="56" x2="182" y2="56" class="svg-orbit" />
+                  <path d="M 74 74 L 60 84 L 74 94 M 146 74 L 160 84 L 146 94 M 118 70 L 102 98" class="svg-orbit--accent" fill="none" stroke-width="2" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="stack-card" style="--stack-i: 2">
+              <div class="stack-card-left">
+                <span class="stack-roman">III</span>
+                <h3>Learning by doing: учимся действием</h3>
+                <p>Знания закрепляются созданием работающих прототипов, командными спринтами и открытыми защитами проектов.</p>
+              </div>
+              <div class="stack-card-art" aria-hidden="true">
+                <svg viewBox="0 0 220 140" class="kinetic-svg">
+                  <path d="M 30 98 Q 80 24, 118 72 T 192 38" fill="none" class="svg-orbit--accent svg-wave" stroke-width="2.2" />
+                  <circle cx="192" cy="38" r="5" fill="#0b3b96" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="stack-card" style="--stack-i: 3">
+              <div class="stack-card-left">
+                <span class="stack-roman">IV</span>
+                <h3>Прямая связь с индустрией</h3>
+                <p>Учебная среда интегрирована с действующей IT-студией, городскими инициативами и запросами предпринимателей.</p>
+              </div>
+              <div class="stack-card-art" aria-hidden="true">
+                <svg viewBox="0 0 220 140" class="kinetic-svg">
+                  <circle cx="52" cy="70" r="24" class="svg-orbit" />
+                  <circle cx="168" cy="70" r="24" class="svg-orbit--accent" />
+                  <line x1="76" y1="70" x2="144" y2="70" stroke="#d94826" stroke-width="2" stroke-dasharray="5 5" class="svg-dash-flow" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="stack-card" style="--stack-i: 4">
+              <div class="stack-card-left">
+                <span class="stack-roman">V</span>
+                <h3>Гибкость и Soft Skills</h3>
+                <p>Умение работать в команде, аргументировать решения, выступать публично и быстро адаптироваться к переменам.</p>
+              </div>
+              <div class="stack-card-art" aria-hidden="true">
+                <svg viewBox="0 0 220 140" class="kinetic-svg">
+                  <polygon points="110,24 166,106 54,106" fill="none" class="svg-orbit" />
+                  <circle cx="110" cy="24" r="4.5" fill="#d94826" />
+                  <circle cx="166" cy="106" r="4.5" fill="#0b3b96" />
+                  <circle cx="54" cy="106" r="4.5" fill="#0b3b96" />
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 · ПРЕПОДАВАТЕЛИ-ПРАКТИКИ (PINNED 20:80 CLOCKWORK) ==================== -->
+      <section class="chapter ch-03" id="ch-03" data-chapter="03" data-title="Преподаватели-практики" data-chrome="dark">
+        <div class="ch03-pin">
+          <div class="container ch03-grid">
+            <div class="ch03-dial-col">
+              <div class="dial-stage">
+                <svg viewBox="0 0 360 360" class="dial-svg" aria-hidden="true">
+                  <circle cx="180" cy="180" r="152" class="dial-track" />
+                  <!-- 80% Practice Arc -->
+                  <circle cx="180" cy="180" r="152" class="dial-practice" id="dialPracticeArc" />
+                  <!-- 20% Theory Arc -->
+                  <circle cx="180" cy="180" r="152" class="dial-theory" id="dialTheoryArc" />
+                </svg>
+                <div class="dial-center">
+                  <span class="dial-num" id="dialNum">20</span>
+                  <span class="dial-unit">минут лекции</span>
+                  <em class="dial-sub">всё остальное — практика</em>
+                </div>
+              </div>
+            </div>
+
+            <div class="ch03-copy-col">
+              <p class="eyebrow">Формат каждого занятия</p>
+              <h2 class="section-display">
+                Преподаватели-<em>практики</em>
+              </h2>
+
+              <div class="ch03-pillars">
+                <article class="ch03-pillar">
+                  <span class="pillar-idx">01</span>
+                  <div>
+                    <h3>Учат те, кто создаёт IT-продукты</h3>
+                    <p>Действующие разработчики и предприниматели</p>
+                  </div>
+                </article>
+                <article class="ch03-pillar">
+                  <span class="pillar-idx">02</span>
+                  <div>
+                    <h3>База — IT RUN Studio</h3>
+                    <p>Студенты видят реальную индустрию изнутри</p>
+                  </div>
+                </article>
+                <article class="ch03-pillar">
+                  <span class="pillar-idx">03</span>
+                  <div>
+                    <h3>Больше практики, меньше теории</h3>
+                    <p>Каждое занятие заканчивается результатом</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 · ПРОЕКТЫ — НАШЕ ЛИЦО (REAL VIDEO + REAL COWORKING PHOTO) ==================== -->
+      <section class="chapter ch-04" id="ch-04" data-chapter="04" data-title="Проекты — наше лицо" data-chrome="dark">
+        <div class="container">
+          <div class="ch04-header">
+            <div class="ch04-title-wrap">
+              <p class="eyebrow">Портфолио вместо билетов</p>
+              <h2 class="section-display">
+                Проекты — <em>наше лицо</em>
+              </h2>
+            </div>
+            <div class="ch04-statement">
+              <p class="ch04-lead">
+                Наши студенты становятся финансово независимыми уже на втором курсе.
+              </p>
+              <p class="ch04-sub">
+                ИНКАТиБ — место, где ты начинаешь зарабатывать раньше, чем получишь диплом.
+              </p>
+            </div>
+          </div>
+
+          <div class="ch04-metrics">
+            <div class="metric-block">
+              <span class="metric-big" data-counter="0">0</span>
+              <span class="metric-desc">экзаменов — только защита реальных проектов</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-big" data-counter="6">6</span>
+              <span class="metric-desc">человек в каждой продуктовой команде</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-big">8–10</span>
+              <span class="metric-desc">готовых работ в портфолио к выпуску</span>
+            </div>
+          </div>
+
+          <!-- Asymmetric Real Media Showcase: Autoplaying Real Defense Video + Real Coworking Photo -->
+          <div class="ch04-showcase">
+            <div
+              class="ch04-video-frame"
+              id="defenseVideoCard"
+              data-cursor="ЗВУК ▶"
+              role="button"
+              tabindex="0"
+              aria-label="Открыть реальное видео защиты проекта со звуком"
+            >
+              <video
+                id="inlineDefenseVideo"
+                src="assets/defense-video.mp4"
+                poster="assets/defense-poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="video-floating-pill">
+                <span class="pill-play">▶</span>
+                <span>Живая защита проекта студентов ИНКАТиБ · включить звук</span>
+              </div>
+            </div>
+
+            <figure class="ch04-photo-card" data-parallax-y="-48">
+              <div class="img-mask">
+                <img
+                  src="assets/students-coworking.jpg"
+                  alt="Студенты колледжа ИНКАТиБ в рабочей студии"
+                />
+              </div>
+              <figcaption>Командная работа студентов в пространстве колледжа</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 05 · 06 · 07 — PINNED HORIZONTAL PANORAMA ==================== -->
+      <section class="horizontal-wrap" id="horizontalWrap" data-chrome="light">
+        <div class="horizontal-track" id="horizontalTrack">
+          <!-- PANEL 05: BUSINESS SKILLS -->
+          <div class="h-panel h-panel--05" id="ch-05" data-chapter="05" data-title="Бизнес-навыки с 1 курса" data-chrome="light">
+            <div class="h-inner">
+              <div class="ch05-top">
+                <div>
+                  <p class="eyebrow">Предпринимательство</p>
+                  <h2 class="section-display">
+                    Бизнес-навыки <em>с 1 курса</em>
+                  </h2>
+                </div>
+                <div class="ch05-labs">
+                  <div class="lab-badge">
+                    <strong>Business Lab</strong>
+                    <span>Реальные заказы от мэрии и бизнеса</span>
+                  </div>
+                  <div class="lab-badge">
+                    <strong>Стартап-инкубатор</strong>
+                    <span>Микро-гранты и менторы для своих идей</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sector-monoliths">
+                <article class="monolith">
+                  <span class="monolith-num">01</span>
+                  <h3>FinTech</h3>
+                  <p>Финансовые сервисы, учёт, платёжные инструменты и автоматизация для бизнеса.</p>
+                </article>
+                <article class="monolith">
+                  <span class="monolith-num">02</span>
+                  <h3>MedTech</h3>
+                  <p>Цифровые платформы для клиник, сервисы записи и удобные медицинские интерфейсы.</p>
+                </article>
+                <article class="monolith">
+                  <span class="monolith-num">03</span>
+                  <h3>AgriTech</h3>
+                  <p>Технологические решения для агросектора, логистики и фермерских хозяйств региона.</p>
+                </article>
+                <article class="monolith">
+                  <span class="monolith-num">04</span>
+                  <h3>GovTech</h3>
+                  <p>Городские цифровые сервисы и прикладные муниципальные проекты.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 06: PROGRAMS & DURATION -->
+          <div class="h-panel h-panel--06" id="ch-06" data-chapter="06" data-title="Направления и сроки" data-chrome="dark">
+            <div class="ch06-split">
+              <div class="ch06-half ch06-half--light">
+                <div>
+                  <p class="eyebrow">Направления и сроки</p>
+                  <h2 class="ch06-prog-title">IT и <em>бизнес</em></h2>
+                  <p class="ch06-prog-desc">
+                    Веб-приложения (Python/Django), мобильная разработка, дизайн интерфейсов, работа с данными.
+                  </p>
+                </div>
+                <div class="ch06-years">
+                  <span class="years-num">3<em>года</em></span>
+                  <p><strong>На базе 9 класса:</strong> быстрее войти в профессию и собрать портфолио.</p>
+                </div>
+              </div>
+
+              <div class="ch06-half ch06-half--cobalt">
+                <div>
+                  <p class="eyebrow eyebrow--gold">Второе направление</p>
+                  <h2 class="ch06-prog-title">Финансы и <em>бизнес</em></h2>
+                  <p class="ch06-prog-desc">
+                    Менеджмент, цифровой маркетинг, управление проектами, внедрение CRM-систем.
+                  </p>
+                </div>
+                <div class="ch06-years">
+                  <span class="years-num">2<em>года</em></span>
+                  <p><strong>На базе 11 класса:</strong> интенсив для тех, кто уже выбрал путь.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 07: ENGLISH FOR IT -->
+          <div class="h-panel h-panel--07" id="ch-07" data-chapter="07" data-title="Английский для IT" data-chrome="dark">
+            <div class="ch07-ribbons" aria-hidden="true">
+              <div class="ribbon ribbon--1">EN · API · pull request · deployment · documentation · OpenStax · Demo Day</div>
+              <div class="ribbon ribbon--2">documentation · deployment · pull request · API · OpenStax · Demo Day · EN</div>
+            </div>
+
+            <div class="h-inner ch07-inner">
+              <div class="ch07-main">
+                <p class="eyebrow eyebrow--gold">Рабочий язык индустрии</p>
+                <h2 class="section-display">
+                  Английский <em>для IT</em>
+                </h2>
+                <blockquote class="ch07-quote">
+                  «Не “London is the capital”, а рабочий язык разработчика»
+                </blockquote>
+              </div>
+
+              <div class="ch07-grid">
+                <article class="ch07-card">
+                  <span>01</span>
+                  <h3>IT-терминология и документация</h3>
+                  <p>Свободная работа с API, pull request, deployment и технической документацией в оригинале.</p>
+                </article>
+                <article class="ch07-card">
+                  <span>02</span>
+                  <h3>Защита проектов на английском</h3>
+                  <p>Презентации собственных продуктов и выступления на Demo Day на английском языке.</p>
+                </article>
+                <article class="ch07-card">
+                  <span>03</span>
+                  <h3>Международные источники</h3>
+                  <p>Учебные материалы мирового уровня, например открытые издания OpenStax.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 08 · ПУТЬ В ВУЗЫ ЗА ГРАНИЦЕЙ (100% REAL PHOTOS: STUDEXPO & UBS) ==================== -->
+      <section class="chapter ch-08" id="ch-08" data-chapter="08" data-title="Путь в вузы за границей" data-chrome="light">
+        <div class="container">
+          <div class="ch08-header">
+            <div>
+              <p class="eyebrow">Международный вектор</p>
+              <h2 class="section-display">
+                Путь в вузы <em>за границей</em>
+              </h2>
+            </div>
+
+            <div class="ch08-theses">
+              <div class="ch08-thesis">
+                <span class="stack-roman">I</span>
+                <div>
+                  <h3>Erasmus+ и хакатоны</h3>
+                  <p>Участие в международных программах и соревнованиях</p>
+                </div>
+              </div>
+              <div class="ch08-thesis">
+                <span class="stack-roman">II</span>
+                <div>
+                  <h3>Портфолио вместо ведомости</h3>
+                  <p>Реальные проекты ценятся выше оценок</p>
+                </div>
+              </div>
+              <div class="ch08-thesis">
+                <span class="stack-roman">III</span>
+                <div>
+                  <h3>Признание диплома</h3>
+                  <p>В вузах Кыргызстана и за рубежом</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Documentary Photo Triptych from слайд шок материалы -->
+          <div class="ch08-triptych">
+            <figure
+              class="real-shot real-shot--featured"
+              data-zoom-src="assets/studexpo-team.jpg"
+              data-zoom-cap="Команда студентов и преподавателей ИНКАТиБ на международной выставке StudEXPO 2026"
+              data-cursor="ФОТО ↗"
+            >
+              <div class="curtain-mask">
+                <img
+                  src="assets/studexpo-team.jpg"
+                  alt="Команда ИНКАТиБ на международной выставке StudEXPO 2026"
+                />
+              </div>
+              <figcaption>
+                <strong>StudEXPO 2026</strong>
+                <span>Участие команды и наставников колледжа в международной выставке</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="real-shot"
+              data-zoom-src="assets/ubs-delegation.jpg"
+              data-zoom-cap="Делегация колледжа ИНКАТиБ в University of Business and Science"
+              data-cursor="ФОТО ↗"
+            >
+              <div class="curtain-mask">
+                <img
+                  src="assets/ubs-delegation.jpg"
+                  alt="Визит делегации ИНКАТиБ в University of Business and Science"
+                />
+              </div>
+              <figcaption>
+                <strong>University of Business and Science</strong>
+                <span>Академический выезд делегации колледжа</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="real-shot"
+              data-zoom-src="assets/ubs-wide.jpg"
+              data-zoom-cap="Студенты и наставники ИНКАТиБ на площадке University of Business and Science"
+              data-cursor="ФОТО ↗"
+            >
+              <div class="curtain-mask">
+                <img
+                  src="assets/ubs-wide.jpg"
+                  alt="Студенты и наставники ИНКАТиБ в University of Business and Science"
+                />
+              </div>
+              <figcaption>
+                <strong>Международный обмен опытом</strong>
+                <span>Знакомство с зарубежной университетской средой</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 09 · ПАРТНЁРЫ И ПРАКТИКА (KINETIC CURTAIN ROWS) ==================== -->
+      <section class="chapter ch-09" id="ch-09" data-chapter="09" data-title="Партнёры и практика" data-chrome="dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold">Индустрия рядом</p>
+          <h2 class="section-display">
+            Партнёры <em>и практика</em>
+          </h2>
+
+          <div class="kinetic-partners">
+            <div class="kp-row">
+              <div class="kp-fill"></div>
+              <span class="kp-idx">01</span>
+              <h3 class="kp-name">IT RUN Studio</h3>
+              <p class="kp-desc">Реальные заказы для студентов</p>
+            </div>
+            <div class="kp-row">
+              <div class="kp-fill"></div>
+              <span class="kp-idx">02</span>
+              <h3 class="kp-name">Мэрия г. Манас</h3>
+              <p class="kp-desc">Городские проекты и задачи</p>
+            </div>
+            <div class="kp-row">
+              <div class="kp-fill"></div>
+              <span class="kp-idx">03</span>
+              <h3 class="kp-name">Местный бизнес</h3>
+              <p class="kp-desc">Практика и первые клиенты</p>
+            </div>
+            <div class="kp-row">
+              <div class="kp-fill"></div>
+              <span class="kp-idx">04</span>
+              <h3 class="kp-name">Демир Банк</h3>
+              <p class="kp-desc">Финансовая поддержка и рассрочка</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 10 · ХОТИТЕ УЧИТЬСЯ БЕСПЛАТНО? (SCRUBBED SVG TRAJECTORY) ==================== -->
+      <section class="chapter ch-10" id="ch-10" data-chapter="10" data-title="Гранты и скидки" data-chrome="light">
+        <div class="container">
+          <div class="ch10-head">
+            <p class="eyebrow">Грантовая поддержка</p>
+            <h2 class="section-display">
+              Хотите учиться <em>бесплатно?</em>
+            </h2>
+          </div>
+
+          <div class="trajectory-stage">
+            <svg viewBox="0 0 1000 240" class="trajectory-svg" aria-hidden="true">
+              <line x1="40" y1="205" x2="960" y2="205" stroke="rgba(11,19,32,0.14)" stroke-width="1" />
+              <path
+                id="grantTrajectoryPath"
+                d="M 50 192 C 290 188, 560 132, 940 34"
+                fill="none"
+                stroke="#d94826"
+                stroke-width="3.5"
+              />
+              <g class="traj-node" data-node="1">
+                <circle cx="50" cy="192" r="7" fill="#0b1320" />
+                <text x="50" y="228">Тестирование</text>
+              </g>
+              <g class="traj-node" data-node="2">
+                <circle cx="515" cy="128" r="7" fill="#0b3b96" />
+                <text x="455" y="162">Честная скидка по баллам</text>
+              </g>
+              <g class="traj-node" data-node="3">
+                <circle cx="940" cy="34" r="9" fill="#d94826" />
+                <text x="805" y="24" class="traj-highlight">Грантовое место · 0 сом</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ch10-pillars">
+            <article class="ch10-item">
+              <span class="stack-roman">I</span>
+              <h3>Грантовые места</h3>
+              <p>Самые способные абитуриенты могут получить полностью бесплатное обучение.</p>
+            </article>
+            <article class="ch10-item">
+              <span class="stack-roman">II</span>
+              <h3>Тест как шанс</h3>
+              <p>Это не барьер: мы решаем не «принять или нет», а какую скидку ты заслужил.</p>
+            </article>
+            <article class="ch10-item">
+              <span class="stack-roman">III</span>
+              <h3>Честные баллы</h3>
+              <p>Чем выше результат теста, тем ниже стоимость обучения для тебя.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 11 · УСЛОВИЯ ПОСТУПЛЕНИЯ ==================== -->
+      <section class="chapter ch-11" id="ch-11" data-chapter="11" data-title="Условия поступления" data-chrome="light">
+        <div class="container">
+          <p class="eyebrow">Приём абитуриентов</p>
+          <h2 class="section-display">
+            Условия <em>поступления</em>
+          </h2>
+
+          <div class="admission-grid">
+            <article class="adm-card">
+              <span class="adm-num">01</span>
+              <h3>Раннее бронирование</h3>
+              <p>Выгодные условия для тех, кто бронирует место заранее.</p>
+            </article>
+            <article class="adm-card">
+              <span class="adm-num">02</span>
+              <h3>Полная предоплата</h3>
+              <p>Дополнительная выгода при единовременной оплате.</p>
+            </article>
+            <article class="adm-card">
+              <span class="adm-num">03</span>
+              <h3>Рассрочка по месяцам</h3>
+              <p>Оплата частями по удобному для семьи графику.</p>
+            </article>
+            <article class="adm-card">
+              <span class="adm-num">04</span>
+              <h3>Отбор</h3>
+              <p>Тестирование и собеседование. Берём мотивированных.</p>
+            </article>
+          </div>
+
+          <p class="adm-note">
+            Размер скидок и условия рассрочки уточняйте в приёмной комиссии.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== 12 · ЖИЗНЬ ВНЕ УЧЁБЫ (EDITORIAL KINETIC SCULPTURE · ZERO FAKE PHOTOS) ==================== -->
+      <section class="chapter ch-12" id="ch-12" data-chapter="12" data-title="Жизнь вне учёбы" data-chrome="dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold">Ценности сообщества</p>
+          <h2 class="section-display">
+            Жизнь <em>вне учёбы</em>
+          </h2>
+
+          <p class="ch12-quote" data-scrub-words>
+            Современный профессионал — это не только знания, но и характер, здоровье и доброе сердце.
+          </p>
+
+          <div class="ch12-posters">
+            <article class="poster-panel">
+              <div class="poster-emblem" aria-hidden="true">
+                <svg viewBox="0 0 260 150" class="emblem-svg">
+                  <ellipse cx="130" cy="75" rx="104" ry="44" class="emblem-track" />
+                  <ellipse cx="130" cy="75" rx="76" ry="28" class="emblem-track emblem-track--gold" />
+                  <circle cx="234" cy="75" r="5" fill="#d94826" class="emblem-runner" />
+                </svg>
+              </div>
+              <div class="poster-body">
+                <span class="poster-roman">I · Движение и командный дух</span>
+                <h3>Спорт и энергия</h3>
+                <p>
+                  Спартакиады и соревнования. Даже физкультура проходит в формате «весёлых стартов»:
+                  никакой скуки, только движение и командный дух.
+                </p>
+              </div>
+            </article>
+
+            <article class="poster-panel">
+              <div class="poster-emblem" aria-hidden="true">
+                <svg viewBox="0 0 260 150" class="emblem-svg">
+                  <circle cx="130" cy="75" r="22" class="emblem-sun" />
+                  <circle cx="130" cy="75" r="44" class="emblem-ripple emblem-ripple--1" />
+                  <circle cx="130" cy="75" r="66" class="emblem-ripple emblem-ripple--2" />
+                </svg>
+              </div>
+              <div class="poster-body">
+                <span class="poster-roman">II · Уважение и участие</span>
+                <h3>Социальная ответственность</h3>
+                <p>
+                  Выезды для помощи пожилым людям. Это учит ответственности и состраданию.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 13 · ФИНАЛ (REAL COMMUNITY PHOTO + QR) ==================== -->
+      <section class="chapter ch-13" id="ch-13" data-chapter="13" data-title="Приходи в ИНКАТиБ" data-chrome="dark">
+        <div class="ch13-backdrop">
+          <img
+            src="assets/campus-steps.jpg"
+            alt="Преподаватели и студенты у входа в Инновационный колледж АйТи и бизнеса"
+            id="finaleBgImg"
+          />
+          <div class="ch13-shade"></div>
+        </div>
+
+        <div class="container ch13-content">
+          <div class="ch13-main">
+            <div class="ch13-badge">
+              <img src="assets/logo-globe.png" alt="Логотип ИНКАТиБ" />
+              <span>г. Манас, Кыргызстан</span>
+            </div>
+
+            <h2 class="ch13-title">
+              <span>Твоё будущее</span>
+              <em>создаётся здесь</em>
+            </h2>
+
+            <p class="ch13-invite">Приходи в ИНКАТиБ</p>
+
+            <div class="ch13-footer-row">
+              <a
+                href="https://www.instagram.com/innovative_college_it/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ch13-insta"
+              >
+                <span>Instagram</span>
+                <strong>@innovative_college_it ↗</strong>
+              </a>
+
+              <a href="#ch-01" class="ch13-top-link" id="backToTopLink">Наверх ↑</a>
+            </div>
+          </div>
+
+          <div class="ch13-qr-box">
+            <img src="assets/instagram-qr.png" alt="QR-код Instagram @innovative_college_it" />
+            <span>@innovative_college_it</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox for Real Video with Sound & Real Photos -->
+    <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр медиа">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+      <div class="lightbox-inner">
+        <video id="lightboxVideo" src="assets/defense-video.mp4" poster="assets/defense-poster.jpg" controls playsinline></video>
+        <img id="lightboxImg" src="" alt="" hidden />
+        <p class="lightbox-cap" id="lightboxCap"></p>
+      </div>
+    </div>
+
+    <!-- Industry-Standard Animation Stack: Lenis + GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
