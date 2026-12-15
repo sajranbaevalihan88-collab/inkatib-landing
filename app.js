@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ИНКАТиБ — Standby Auto-Carousel + Lenis & GSAP ScrollTrigger Engine
+   ИНКАТиБ — Restored V3 GSAP/Lenis Engine + Standby Auto-Carousel
    ========================================================================== */
 
 (() => {
@@ -7,13 +7,12 @@
 
   const CHAPTERS = [
     { id: 'ch-01', num: '01', title: 'Режим ожидания', chrome: 'dark' },
-    { id: 'ch-02', num: '02', title: 'Направления и стек', chrome: 'light' },
-    { id: 'ch-03', num: '03', title: 'Практика 20/80', chrome: 'dark' },
-    { id: 'ch-04', num: '04', title: '5 успешных проектов', chrome: 'light' },
-    { id: 'ch-05', num: '05', title: 'Хакатон и StudEXPO', chrome: 'dark' },
-    { id: 'ch-06', num: '06', title: 'English Day', chrome: 'dark' },
-    { id: 'ch-07', num: '07', title: 'Будущее колледжа', chrome: 'light' },
-    { id: 'ch-08', num: '08', title: 'Контакты', chrome: 'dark' },
+    { id: 'ch-02', num: '02', title: 'Направления и 20/80', chrome: 'dark' },
+    { id: 'ch-03', num: '03', title: '5 успешных проектов', chrome: 'light' },
+    { id: 'ch-04', num: '04', title: 'Хакатон и StudEXPO', chrome: 'dark', hIndex: 0 },
+    { id: 'ch-05', num: '05', title: 'English Day', chrome: 'dark', hIndex: 1 },
+    { id: 'ch-06', num: '06', title: 'Будущее колледжа', chrome: 'light', hIndex: 2 },
+    { id: 'ch-07', num: '07', title: 'Благодарим за внимание', chrome: 'dark' },
   ];
 
   const preloader = document.getElementById('preloader');
@@ -31,6 +30,7 @@
 
   let currentChapterIdx = 0;
   let lenis = null;
+  let horizontalST = null;
 
   // ---------------- 1. Slide 01 Standby Auto-Carousel ----------------
   function initStandbyCarousel() {
@@ -58,14 +58,10 @@
     function showStandby(nextIdx) {
       idx = (nextIdx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-
-      if (captionEl) {
-        captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
-      }
+      if (captionEl) captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
 
       bars.forEach((b, i) => {
         b.classList.remove('is-running', 'is-done');
-        // Force reflow on active bar so CSS keyframe restarts cleanly
         if (i < idx) {
           b.classList.add('is-done');
         } else if (i === idx) {
@@ -75,7 +71,7 @@
       });
 
       clearTimeout(timer);
-      timer = setTimeout(() => showStandby(idx + 1), 4500);
+      timer = setTimeout(() => showStandby(idx + 1), 4200);
     }
 
     showStandby(0);
@@ -108,19 +104,125 @@
     railButtons.forEach((b, i) => b.classList.toggle('is-active', i === idx));
   }
 
-  function scrollToChapter(idx) {
-    const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
-    const el = document.getElementById(CHAPTERS[clamped].id);
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY;
-    if (lenis) {
-      lenis.scrollTo(y, { duration: 1.15 });
-    } else {
-      window.scrollTo({ top: y, behavior: 'smooth' });
+  function getChapterScrollTarget(idx) {
+    const ch = CHAPTERS[idx];
+    if (!ch) return 0;
+
+    if (typeof ch.hIndex === 'number' && horizontalST && window.innerWidth > 960) {
+      const start = horizontalST.start;
+      const end = horizontalST.end;
+      return start + (end - start) * (ch.hIndex / 2);
     }
+
+    const el = document.getElementById(ch.id);
+    if (!el) return 0;
+    return el.getBoundingClientRect().top + window.scrollY;
   }
 
-  // ---------------- 3. Magnetic Cursor Follower ----------------
+  function scrollToChapter(idx) {
+    const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+    const y = getChapterScrollTarget(clamped);
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  // ---------------- 3. Split Scrub Words ----------------
+  document.querySelectorAll('[data-scrub-words]').forEach((el) => {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    el.innerHTML = text
+      .split(' ')
+      .map((w) => `<span class="scrub-word">${w}</span>`)
+      .join(' ');
+  });
+
+  // ---------------- 4. 3D Rotating Spiral Globe Canvas (Restored V3!) ----------------
+  function initGlobeCanvas() {
+    const canvas = document.getElementById('globeCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let heroVisible = true;
+    let rotY = 0;
+    let mouseTiltX = 0;
+    let mouseTiltY = 0;
+
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouseTiltX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+        mouseTiltY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      },
+      { passive: true }
+    );
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.02 }
+    );
+    obs.observe(canvas);
+
+    function draw() {
+      requestAnimationFrame(draw);
+      if (!heroVisible || !width || !height) return;
+
+      ctx.clearRect(0, 0, width, height);
+      rotY += 0.0045;
+
+      const cx = width * 0.5;
+      const cy = height * 0.44;
+      const radius = Math.min(width, height) * 0.38;
+      const tiltX = 0.32 + mouseTiltY;
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+
+      ctx.lineWidth = 1.15;
+      const turns = 7.5;
+      const steps = 360;
+
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const phi = (t - 0.5) * Math.PI * 0.92;
+        const theta = t * Math.PI * 2 * turns + rotY + mouseTiltX;
+        const rLat = Math.cos(phi) * radius;
+        const x3 = Math.cos(theta) * rLat;
+        const y3 = Math.sin(phi) * radius;
+        const z3 = Math.sin(theta) * rLat;
+        const yRot = y3 * cosX - z3 * sinX;
+        const zRot = y3 * sinX + z3 * cosX;
+        const perspective = 900 / (900 + zRot);
+        const sx = cx + x3 * perspective;
+        const sy = cy + yRot * perspective;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.strokeStyle = 'rgba(220, 160, 46, 0.24)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.03, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(246, 242, 233, 0.07)';
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // ---------------- 5. Magnetic Cursor ----------------
   function initCursor() {
     if (!cursorFollower || window.matchMedia('(hover: none)').matches) return;
     let cx = window.innerWidth / 2;
@@ -163,7 +265,7 @@
     });
   }
 
-  // ---------------- 4. Autoplay All 3 Inline Muted Videos When Visible ----------------
+  // ---------------- 6. Autoplay Inline Muted Videos ----------------
   const autoVideos = Array.from(document.querySelectorAll('.auto-video'));
   function initAutoVideos() {
     if (!autoVideos.length) return;
@@ -178,12 +280,12 @@
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     autoVideos.forEach((v) => obs.observe(v));
   }
 
-  // ---------------- 5. Unified Cinema Lightbox (Videos with Sound & Photos) ----------------
+  // ---------------- 7. Lightbox ----------------
   let lastTrigger = null;
 
   function openVideoLightbox(src, poster, caption, triggerEl) {
@@ -196,9 +298,7 @@
     lightboxImg.hidden = true;
     lightboxVideo.hidden = false;
     lightboxVideo.poster = poster || '';
-    if (lightboxVideo.getAttribute('src') !== src) {
-      lightboxVideo.src = src;
-    }
+    if (lightboxVideo.getAttribute('src') !== src) lightboxVideo.src = src;
     lightboxVideo.currentTime = 0;
     if (lightboxCap) lightboxCap.textContent = caption || '';
 
@@ -233,14 +333,13 @@
   }
 
   document.querySelectorAll('[data-video-src]').forEach((card) => {
-    const open = () => {
+    const open = () =>
       openVideoLightbox(
         card.getAttribute('data-video-src'),
         card.getAttribute('data-video-poster'),
         card.getAttribute('data-video-cap'),
         card
       );
-    };
     card.addEventListener('click', open);
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -251,13 +350,9 @@
   });
 
   document.querySelectorAll('[data-zoom-src]').forEach((fig) => {
-    fig.addEventListener('click', () => {
-      openPhotoLightbox(
-        fig.getAttribute('data-zoom-src'),
-        fig.getAttribute('data-zoom-cap'),
-        fig
-      );
-    });
+    fig.addEventListener('click', () =>
+      openPhotoLightbox(fig.getAttribute('data-zoom-src'), fig.getAttribute('data-zoom-cap'), fig)
+    );
   });
 
   lightboxClose?.addEventListener('click', closeLightbox);
@@ -265,11 +360,14 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  // ---------------- 6. Lenis + GSAP ScrollTrigger Choreography ----------------
+  // ---------------- 8. Restored V3 Lenis + GSAP ScrollTrigger Choreography ----------------
   function initMotion() {
     const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!hasGSAP || reduced) return;
+    if (!hasGSAP || reduced) {
+      document.querySelectorAll('.scrub-word').forEach((w) => (w.style.opacity = '1'));
+      return;
+    }
 
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
@@ -286,7 +384,7 @@
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Top Progress Bar
+    // Global Progress Bar
     gsap.to(progressBar, {
       scaleX: 1,
       ease: 'none',
@@ -298,10 +396,10 @@
       },
     });
 
-    // Slide 01 Hero Entrance
+    // Hero Entrance
     gsap.from('.hero-line', {
-      yPercent: 112,
-      duration: 1.15,
+      yPercent: 115,
+      duration: 1.2,
       stagger: 0.12,
       ease: 'power4.out',
       delay: 0.3,
@@ -310,121 +408,145 @@
       opacity: 0,
       y: 18,
       duration: 0.9,
-      stagger: 0.1,
       ease: 'power3.out',
       delay: 0.2,
     });
 
-    // Slide 02 Stack List Stagger
-    gsap.from('.stack-list li', {
-      y: 26,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.06,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '#ch-02', start: 'top 76%' },
+    // V3 SHOWPIECE 1: Pinned Portal Expansion (Chapter 01)
+    const heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#ch-01',
+        start: 'top top',
+        end: '+=130%',
+        pin: true,
+        scrub: 0.75,
+        onEnter: () => setActiveChapter(0),
+        onEnterBack: () => setActiveChapter(0),
+      },
     });
 
-    // Slide 03 Animated 20/80 Circular Dial
+    heroTl
+      .to('#heroPortal', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut' }, 0)
+      .to('.ch01-split-left', { xPercent: -22, opacity: 0, ease: 'power2.in' }, 0)
+      .to('.ch01-split-right', { xPercent: 22, opacity: 0, ease: 'power2.in' }, 0)
+      .to(['.hero-reveal', '#heroWhisper'], { opacity: 0, y: -16, ease: 'power1.out' }, 0);
+
+    // V3 SHOWPIECE 2: Pinned 20/80 Clockwork Dial (Chapter 02)
     const dialPractice = document.getElementById('dialPracticeArc');
     if (dialPractice) {
       dialPractice.style.transform = 'rotate(72deg)';
       dialPractice.style.transformOrigin = '180px 180px';
     }
 
-    const dialTl = gsap.timeline({
+    const ch02Tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '#ch-03',
-        start: 'top 65%',
+        trigger: '#ch-02',
+        start: 'top top',
+        end: '+=120%',
+        pin: true,
+        scrub: 0.8,
+        onEnter: () => setActiveChapter(1),
+        onEnterBack: () => setActiveChapter(1),
       },
     });
-    dialTl
-      .to('#dialTheoryArc', { strokeDashoffset: 955 - 191, duration: 0.8, ease: 'power2.out' }, 0)
-      .to('#dialPracticeArc', { strokeDashoffset: 955 - 764, duration: 1.2, ease: 'power3.out' }, 0.35)
-      .from('.kpi-cell', { y: 24, opacity: 0, stagger: 0.1, duration: 0.65, ease: 'power3.out' }, 0.2);
 
-    // Slide 04: 5 Successful Projects Stagger
-    gsap.from('.proj-item', {
-      x: -34,
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.09,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '.projects-list', start: 'top 80%' },
+    ch02Tl
+      .to('#dialTheoryArc', { strokeDashoffset: 955 - 191, ease: 'power1.inOut', duration: 0.35 }, 0)
+      .to('#dialPracticeArc', { strokeDashoffset: 955 - 764, ease: 'power2.out', duration: 0.65 }, 0.28)
+      .from('.track-row', { y: 36, opacity: 0, stagger: 0.16, duration: 0.5, ease: 'power3.out' }, 0.1);
+
+    // V3 SHOWPIECE 3: Word-by-Word Scrub + Sticky Stacking Project Cards (Chapter 03)
+    document.querySelectorAll('[data-scrub-words]').forEach((block) => {
+      gsap.to(block.querySelectorAll('.scrub-word'), {
+        opacity: 1,
+        stagger: 0.06,
+        ease: 'none',
+        scrollTrigger: { trigger: block, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 },
+      });
     });
 
-    // Slide 06: Kinetic English Ribbon Scrub
-    gsap.fromTo(
-      '.ribbon--1',
-      { xPercent: 8 },
-      {
-        xPercent: -24,
+    const stackCards = gsap.utils.toArray('.stack-card');
+    stackCards.forEach((card, i) => {
+      if (i < stackCards.length - 1) {
+        gsap.to(card, {
+          scale: 0.94 + i * 0.01,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stackCards[i + 1],
+            start: 'top 84%',
+            end: 'top 22%',
+            scrub: true,
+          },
+        });
+      }
+    });
+
+    // V3 SHOWPIECE 4: Pinned Horizontal Panorama (Chapters 04 -> 05 -> 06 on Desktop)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 961px)', () => {
+      const track = document.getElementById('horizontalTrack');
+      const wrap = document.getElementById('horizontalWrap');
+      if (!track || !wrap) return;
+
+      const hTween = gsap.to(track, {
+        xPercent: -66.6667,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#ch-06',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.7,
+          trigger: wrap,
+          pin: true,
+          scrub: 0.9,
+          end: () => '+=' + window.innerWidth * 2.3,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            if (p < 0.33) setActiveChapter(3);
+            else if (p < 0.67) setActiveChapter(4);
+            else setActiveChapter(5);
+          },
         },
-      }
-    );
+      });
 
-    // Slide 07: Future Pillars
-    gsap.from('.future-card', {
-      y: 42,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: '.future-pillars', start: 'top 82%' },
-    });
+      horizontalST = hTween.scrollTrigger;
 
-    // Curtain Reveal on All Real Photos
-    gsap.utils.toArray('.curtain-mask').forEach((mask, i) => {
-      const img = mask.querySelector('img');
       gsap.fromTo(
-        mask,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
+        '.ribbon--1',
+        { xPercent: 10 },
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.05,
-          delay: (i % 3) * 0.1,
-          ease: 'power4.out',
-          scrollTrigger: { trigger: mask, start: 'top 86%' },
+          xPercent: -24,
+          ease: 'none',
+          scrollTrigger: { trigger: '#ch-05', containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true },
         }
       );
-      if (img) {
-        gsap.fromTo(
-          img,
-          { scale: 1.16 },
-          {
-            scale: 1,
-            duration: 1.25,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: mask, start: 'top 86%' },
-          }
-        );
-      }
+
+      gsap.fromTo(
+        '.ribbon--2',
+        { xPercent: -20 },
+        {
+          xPercent: 14,
+          ease: 'none',
+          scrollTrigger: { trigger: '#ch-05', containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true },
+        }
+      );
+
+      return () => {
+        horizontalST = null;
+      };
     });
 
-    // Slide 08: Finale Zoom-Out
+    // Finale Zoom-Out (Chapter 07)
     gsap.fromTo(
       '#finaleBgImg',
       { scale: 1.15 },
       {
         scale: 1,
         ease: 'none',
-        scrollTrigger: {
-          trigger: '#ch-08',
-          start: 'top bottom',
-          end: 'bottom bottom',
-          scrub: 0.7,
-        },
+        scrollTrigger: { trigger: '#ch-07', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
       }
     );
 
-    // Track Active Chapter
+    // Chapter Tracking Triggers
     CHAPTERS.forEach((ch, idx) => {
+      if (typeof ch.hIndex === 'number' && window.innerWidth > 960) return;
       const el = document.getElementById(ch.id);
       if (!el) return;
       ScrollTrigger.create({
@@ -439,7 +561,7 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 
-  // ---------------- 7. Keyboard & Anchor Controls ----------------
+  // ---------------- 9. Keyboard & Anchor Navigation ----------------
   document.getElementById('cornerBrand')?.addEventListener('click', (e) => {
     e.preventDefault();
     scrollToChapter(0);
@@ -473,11 +595,12 @@
 
   // ---------------- Boot ----------------
   initStandbyCarousel();
+  initGlobeCanvas();
   initCursor();
   initAutoVideos();
   initMotion();
 
   const finishPreloader = () => preloader?.classList.add('is-done');
-  window.addEventListener('load', () => setTimeout(finishPreloader, 300));
-  setTimeout(finishPreloader, 900);
+  window.addEventListener('load', () => setTimeout(finishPreloader, 320));
+  setTimeout(finishPreloader, 920);
 })();

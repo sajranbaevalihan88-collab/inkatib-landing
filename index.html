@@ -6,7 +6,7 @@
     <title>ИНКАТиБ — Презентация потенциала студентов | г. Манас</title>
     <meta
       name="description"
-      content="Инновационный колледж АйТи и бизнеса (ИНКАТиБ) — направления подготовки, стек навыков, 5 успешных проектов, Hackathon 2026, English Day и будущее колледжа."
+      content="Инновационный колледж АйТи и бизнеса (ИНКАТиБ) — направления, 5 успешных проектов, Hackathon 2026, English Day и перспективы развития."
     />
     <link rel="icon" type="image/png" href="assets/logo-globe.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,12 +18,12 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body data-chrome="dark">
-    <!-- Top Scroll Progress Line -->
+    <!-- Top Scroll Progress Hairline -->
     <div class="scroll-progress" aria-hidden="true">
       <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     </div>
 
-    <!-- Opening Theatre Curtain -->
+    <!-- Theatre Split Opening Curtain -->
     <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader-panel preloader-panel--top"></div>
       <div class="preloader-panel preloader-panel--bottom"></div>
@@ -38,7 +38,7 @@
       <span id="cursorLabel"></span>
     </div>
 
-    <!-- Minimal Corner Chrome (Zero Clutter) -->
+    <!-- Minimal Corner Chrome -->
     <a href="#ch-01" class="corner-brand" id="cornerBrand" aria-label="В начало">
       <img src="assets/logo-globe.png" alt="ИНКАТиБ" />
       <span>ИНКАТиБ</span>
@@ -47,117 +47,68 @@
     <div class="corner-folio" aria-live="polite">
       <span id="folioNum">01</span>
       <em>/</em>
-      <span>08</span>
+      <span>07</span>
     </div>
 
-    <nav class="chapter-rail" id="chapterRail" aria-label="Навигация по слайдам"></nav>
+    <nav class="chapter-rail" id="chapterRail" aria-label="Навигация по главам"></nav>
 
     <main id="smooth-content">
-      <!-- ==================== 01 · РЕЖИМ ОЖИДАНИЯ (АВТО-КАРУСЕЛЬ ФОТО) ==================== -->
+      <!-- ==================== 01 · РЕЖИМ ОЖИДАНИЯ + ПОРТАЛ (V3 GLOBE + AUTO-PHOTOS + EXPAND) ==================== -->
       <section class="chapter ch-01" id="ch-01" data-chapter="01" data-title="Режим ожидания" data-chrome="dark">
-        <div class="standby-stage">
-          <!-- Auto-rotating Real College Photo Slideshow -->
-          <div class="standby-slides" id="standbySlides" aria-hidden="true">
-            <div class="standby-slide is-active" data-caption="Кампус ИНКАТиБ · IT RUN Academy">
-              <img src="assets/campus-facade.jpg" alt="Здание колледжа ИНКАТиБ" />
-            </div>
-            <div class="standby-slide" data-caption="Команда студентов и наставников">
-              <img src="assets/campus-steps.jpg" alt="Студенты и преподаватели у входа в колледж" />
-            </div>
-            <div class="standby-slide" data-caption="Работа над проектами в студии">
-              <img src="assets/students-coworking.jpg" alt="Студенты колледжа в коворкинге" />
-            </div>
-            <div class="standby-slide" data-caption="Международная выставка StudEXPO 2026">
-              <img src="assets/studexpo-team.jpg" alt="Команда колледжа на StudEXPO 2026" />
-            </div>
-            <div class="standby-slide" data-caption="English Day · Живая практика английского">
-              <img src="assets/english-day-poster.jpg" alt="English Day в ИНКАТиБ" />
-            </div>
-            <div class="standby-slide" data-caption="Международный визит в UBS">
-              <img src="assets/ubs-wide.jpg" alt="Делегация колледжа в University of Business and Science" />
-            </div>
-          </div>
+        <canvas class="globe-canvas" id="globeCanvas" aria-hidden="true"></canvas>
 
-          <div class="standby-shade"></div>
-
-          <div class="container standby-content">
+        <div class="ch01-stage">
+          <div class="ch01-heading">
             <p class="eyebrow eyebrow--gold hero-reveal">Инновационный колледж АйТи и бизнеса · г. Манас</p>
-            <h1 class="standby-title">
-              <span class="mask-line"><span class="hero-line">Потенциал</span></span>
-              <span class="mask-line"><em class="hero-line">наших студентов</em></span>
+            <h1 class="ch01-title">
+              <span class="mask-line"><span class="hero-line ch01-split-left">Потенциал</span></span>
+              <span class="mask-line"><em class="hero-line ch01-split-right">наших студентов</em></span>
             </h1>
-            <p class="standby-sub hero-reveal">
-              Направления подготовки, реальный стек навыков, 5 успешных проектов,
-              хакатоны и английский в действии — коротко и без воды.
-            </p>
           </div>
 
-          <!-- Minimal Standby Autoplay Indicator -->
-          <div class="standby-footer">
-            <div class="standby-status">
-              <span class="standby-dot"></span>
-              <span id="standbyCaption">Кампус ИНКАТиБ · IT RUN Academy</span>
+          <!-- Expanding Architectural Portal with Auto-Rotating Real Photos (Standby Mode) -->
+          <div class="ch01-portal" id="heroPortal">
+            <div class="standby-slides" id="standbySlides">
+              <div class="standby-slide is-active" data-caption="Студенты и наставники · Кампус ИНКАТиБ">
+                <img src="assets/campus-steps.jpg" alt="Коллектив и студенты ИНКАТиБ" class="pos-center" />
+              </div>
+              <div class="standby-slide" data-caption="Международная выставка StudEXPO 2026">
+                <img src="assets/studexpo-team.jpg" alt="Команда на StudEXPO 2026" class="pos-center" />
+              </div>
+              <div class="standby-slide" data-caption="Здание колледжа · IT RUN Academy">
+                <img src="assets/campus-facade.jpg" alt="Здание ИНКАТиБ" class="pos-mid" />
+              </div>
+              <div class="standby-slide" data-caption="Командная работа в студии">
+                <img src="assets/students-coworking.jpg" alt="Студенты в студии" class="pos-low" />
+              </div>
+              <div class="standby-slide" data-caption="Академический визит в UBS">
+                <img src="assets/ubs-wide.jpg" alt="Делегация в UBS" class="pos-very-low" />
+              </div>
             </div>
-            <div class="standby-bars" id="standbyBars" aria-hidden="true"></div>
-            <span class="standby-hint">Листайте ↓</span>
-          </div>
-        </div>
-      </section>
+            <div class="ch01-portal-shade"></div>
 
-      <!-- ==================== 02 · НАПРАВЛЕНИЯ И СТЕК НАВЫКОВ (БЕЗ ВОДЫ) ==================== -->
-      <section class="chapter ch-02" id="ch-02" data-chapter="02" data-title="Направления и стек" data-chrome="light">
-        <div class="ch02-split">
-          <div class="ch02-col ch02-col--ivory">
-            <div>
-              <p class="eyebrow">Направление 01 · Стек навыков</p>
-              <h2 class="section-display">IT и <em>бизнес</em></h2>
-              <p class="ch02-summary">
-                Готовим разработчиков и дизайнеров, которые собирают рабочие продукты с нуля.
-              </p>
-
-              <ul class="stack-list">
-                <li><strong>Backend и Web</strong><span>Python, Django, REST API, базы данных</span></li>
-                <li><strong>Frontend и Mobile</strong><span>React, TypeScript, мобильная разработка, PWA</span></li>
-                <li><strong>Дизайн и данные</strong><span>UI/UX интерфейсы, аналитика, работа с данными</span></li>
-                <li><strong>Инженерная база</strong><span>Git, pull request, deployment, командные спринты</span></li>
-              </ul>
-            </div>
-
-            <div class="ch02-term">
-              <span class="term-num">3<em>года</em></span>
-              <p><strong>На базе 9 класса:</strong> быстрый вход в профессию с сильным портфолио.</p>
+            <!-- Minimal Standby Caption + Progress Bars -->
+            <div class="standby-hud" id="standbyHud">
+              <div class="standby-caption-row">
+                <span class="standby-dot"></span>
+                <span id="standbyCaption">Студенты и наставники · Кампус ИНКАТиБ</span>
+              </div>
+              <div class="standby-bars" id="standbyBars" aria-hidden="true"></div>
             </div>
           </div>
 
-          <div class="ch02-col ch02-col--cobalt">
-            <div>
-              <p class="eyebrow eyebrow--gold">Направление 02 · Стек навыков</p>
-              <h2 class="section-display">Финансы и <em>бизнес</em></h2>
-              <p class="ch02-summary">
-                Готовим специалистов по управлению проектами, цифровым продажам и автоматизации.
-              </p>
-
-              <ul class="stack-list stack-list--light">
-                <li><strong>Управление</strong><span>Менеджмент, управление IT- и бизнес-проектами</span></li>
-                <li><strong>Маркетинг</strong><span>Цифровой маркетинг, аналитика спроса и продвижение</span></li>
-                <li><strong>Автоматизация</strong><span>Внедрение CRM-систем и учётных инструментов</span></li>
-                <li><strong>Отрасли</strong><span>FinTech, MedTech, AgriTech, GovTech · Business Lab</span></li>
-              </ul>
-            </div>
-
-            <div class="ch02-term">
-              <span class="term-num">2<em>года</em></span>
-              <p><strong>На базе 11 класса:</strong> интенсив для тех, кто уже выбрал путь.</p>
-            </div>
+          <div class="ch01-scroll-whisper" id="heroWhisper">
+            <span>Листайте вниз</span>
+            <i></i>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 03 · ФОРМАТ 20/80 И РЕЗУЛЬТАТ В ЦИФРАХ ==================== -->
-      <section class="chapter ch-03" id="ch-03" data-chapter="03" data-title="Практика 20/80" data-chrome="dark">
-        <div class="ch03-pin">
-          <div class="container ch03-layout">
-            <div class="ch03-left">
+      <!-- ==================== 02 · НАПРАВЛЕНИЯ И ПРАКТИКА 20/80 (PINNED V3 CLOCKWORK + STUDIO PORTRAIT) ==================== -->
+      <section class="chapter ch-02" id="ch-02" data-chapter="02" data-title="Направления и 20/80" data-chrome="dark">
+        <div class="ch02-pin">
+          <div class="container ch02-grid">
+            <div class="ch02-dial-col">
               <div class="dial-stage">
                 <svg viewBox="0 0 360 360" class="dial-svg" aria-hidden="true">
                   <circle cx="180" cy="180" r="152" class="dial-track" />
@@ -166,133 +117,114 @@
                 </svg>
                 <div class="dial-center">
                   <span class="dial-num">20</span>
-                  <span class="dial-unit">минут лекции</span>
+                  <span class="dial-unit">мин теории</span>
                   <em class="dial-sub">80% — практика</em>
                 </div>
               </div>
 
-              <div class="ch03-kpi-row">
-                <div class="kpi-cell">
-                  <strong>0</strong>
-                  <span>экзаменов — защита проектов</span>
+              <div class="kpi-strip">
+                <div><strong>0</strong><span>экзаменов</span></div>
+                <div><strong>6</strong><span>в команде</span></div>
+                <div><strong>8–10</strong><span>проектов</span></div>
+              </div>
+            </div>
+
+            <div class="ch02-info-col">
+              <p class="eyebrow eyebrow--gold">Направления и стек выпускников</p>
+              <h2 class="section-display">Практика <em>на базе IT RUN</em></h2>
+
+              <div class="tracks-compact">
+                <div class="track-row">
+                  <div class="track-head">
+                    <h3>IT и бизнес</h3>
+                    <span>3 года (9 кл.) · 2 года (11 кл.)</span>
+                  </div>
+                  <p>Python / Django · React · Mobile · UI/UX · Data · Git / API</p>
                 </div>
-                <div class="kpi-cell">
-                  <strong>6</strong>
-                  <span>человек в команде</span>
-                </div>
-                <div class="kpi-cell">
-                  <strong>8–10</strong>
-                  <span>работ в портфолио</span>
+                <div class="track-row">
+                  <div class="track-head">
+                    <h3>Финансы и бизнес</h3>
+                    <span>FinTech · MedTech · AgriTech · GovTech</span>
+                  </div>
+                  <p>Менеджмент · Digital-маркетинг · PM · CRM-системы</p>
                 </div>
               </div>
             </div>
 
-            <div class="ch03-right">
-              <p class="eyebrow eyebrow--gold">Как мы учим</p>
-              <h2 class="section-display">
-                Практика <em>опережает теорию</em>
-              </h2>
-
-              <div class="ch03-facts">
-                <p><strong>Преподаватели-практики:</strong> действующие разработчики и предприниматели на базе IT RUN Studio.</p>
-                <p><strong>Доход до диплома:</strong> студенты берут первые реальные заказы уже со 2 курса.</p>
+            <!-- Proper 3:4 Portrait Frame so ALL students are 100% visible (no ceiling crop!) -->
+            <figure
+              class="ch02-portrait"
+              data-zoom-src="assets/students-coworking.jpg"
+              data-zoom-cap="Студенты ИНКАТиБ в рабочей студии"
+              data-cursor="ФОТО ↗"
+            >
+              <div class="portrait-box">
+                <img src="assets/students-coworking.jpg" alt="Студенты в студии ИНКАТиБ" class="pos-low" />
               </div>
-
-              <figure class="ch03-studio-photo" data-zoom-src="assets/students-coworking.jpg" data-zoom-cap="Студенты колледжа ИНКАТиБ в рабочей студии" data-cursor="ФОТО ↗">
-                <div class="photo-frame-clip">
-                  <img src="assets/students-coworking.jpg" alt="Студенты ИНКАТиБ в студии" />
-                </div>
-                <figcaption>Рабочая среда на базе IT RUN Studio</figcaption>
-              </figure>
-            </div>
+              <figcaption>Рабочая студия · Заказы со 2 курса</figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 04 · 5 УСПЕШНЫХ СТУДЕНЧЕСКИХ ПРОЕКТОВ + ВИДЕО ЗАЩИТЫ ==================== -->
-      <section class="chapter ch-04" id="ch-04" data-chapter="04" data-title="5 успешных проектов" data-chrome="light">
+      <!-- ==================== 03 · 5 УСПЕШНЫХ ПРОЕКТОВ (V3 STICKY STACK + FULL 9:16 DEFENSE VIDEO) ==================== -->
+      <section class="chapter ch-03" id="ch-03" data-chapter="03" data-title="5 успешных проектов" data-chrome="light">
         <div class="container">
-          <div class="ch04-head">
+          <div class="ch03-header">
             <div>
-              <p class="eyebrow">Реальные продукты студентов</p>
-              <h2 class="section-display">
-                5 успешных <em>проектов</em>
-              </h2>
+              <p class="eyebrow">Реальные разработки</p>
+              <h2 class="section-display">5 успешных <em>проектов</em></h2>
             </div>
-            <p class="ch04-lead">
-              Не учебные макеты «в стол», а работающие цифровые продукты, которые студенты защищают перед комиссией и внедряют в практику.
+            <p class="scrub-text" data-scrub-words>
+              От AI-платформ и офлайн-учёта до сервисов для кампуса и бизнеса.
             </p>
           </div>
 
-          <div class="projects-grid-layout">
-            <div class="projects-list">
-              <article class="proj-item">
-                <span class="proj-num">01</span>
-                <div class="proj-body">
-                  <div class="proj-top">
-                    <h3>EduPlatform AI</h3>
-                    <span class="proj-tag">StudEXPO 2026 · EdTech</span>
-                  </div>
-                  <p>AI-платформа для школ: автоматически собирает урок целиком — текст, видео, презентацию, тест и задачи по коду.</p>
-                </div>
+          <div class="projects-cinema-grid">
+            <!-- Restored V3 Sticky Stacking Project Cards -->
+            <div class="stack-deck">
+              <article class="stack-card" style="--stack-i: 0">
+                <span class="stack-roman">01 · StudEXPO 2026</span>
+                <h3>EduPlatform AI</h3>
+                <p>AI-платформа для школ: автогенерация уроков, видео, тестов и задач по коду.</p>
               </article>
 
-              <article class="proj-item">
-                <span class="proj-num">02</span>
-                <div class="proj-body">
-                  <div class="proj-top">
-                    <h3>Esep (Эсеп)</h3>
-                    <span class="proj-tag">Offline-First PWA · FinTech</span>
-                  </div>
-                  <p>Система учёта продаж, склада, долгов, смет и кассы для магазинов и стройбаз с мгновенной офлайн-базой и облаком.</p>
-                </div>
+              <article class="stack-card" style="--stack-i: 1">
+                <span class="stack-roman">02 · Offline-First PWA</span>
+                <h3>Esep (Эсеп)</h3>
+                <p>Учёт продаж, склада, долгов и кассы для торговли и стройбаз (React, Firebase, IndexedDB).</p>
               </article>
 
-              <article class="proj-item">
-                <span class="proj-num">03</span>
-                <div class="proj-body">
-                  <div class="proj-top">
-                    <h3>Smart Campus</h3>
-                    <span class="proj-tag">Hackathon 2026 · CampusTech</span>
-                  </div>
-                  <p>Цифровая экосистема умного колледжа: расписание, посещаемость и сервисы для студентов и преподавателей.</p>
-                </div>
+              <article class="stack-card" style="--stack-i: 2">
+                <span class="stack-roman">03 · Hackathon 2026</span>
+                <h3>Smart Campus</h3>
+                <p>Цифровая автоматизация колледжа: расписание, посещаемость и сервисы кампуса.</p>
               </article>
 
-              <article class="proj-item">
-                <span class="proj-num">04</span>
-                <div class="proj-body">
-                  <div class="proj-top">
-                    <h3>BilimLingua</h3>
-                    <span class="proj-tag">Python + Web · IELTS</span>
-                  </div>
-                  <p>Интерактивная платформа для изучения языков и подготовки к IELTS с автоматическим движком проверки.</p>
-                </div>
+              <article class="stack-card" style="--stack-i: 3">
+                <span class="stack-roman">04 · Python + Web</span>
+                <h3>BilimLingua</h3>
+                <p>Платформа изучения языков и интерактивный тренажёр подготовки к IELTS.</p>
               </article>
 
-              <article class="proj-item">
-                <span class="proj-num">05</span>
-                <div class="proj-body">
-                  <div class="proj-top">
-                    <h3>Business Lab · CRM и E-commerce</h3>
-                    <span class="proj-tag">Реальные заказы бизнеса</span>
-                  </div>
-                  <p>Интернет-магазины, автоматизация учёта и внедрение CRM-систем под конкретные задачи местных предпринимателей.</p>
-                </div>
+              <article class="stack-card" style="--stack-i: 4">
+                <span class="stack-roman">05 · Business Lab</span>
+                <h3>CRM и E-commerce</h3>
+                <p>Интернет-магазины и внедрение CRM под реальные заказы местного бизнеса.</p>
               </article>
             </div>
 
-            <!-- Live Real Student Defense Video (IMG_5086.MOV) -->
-            <div class="ch04-video-col">
+            <!-- Sticky Full-Aspect Vertical Video Frame (Zero Cropping!) -->
+            <div class="sticky-video-col">
               <div
-                class="video-card video-card--tall"
+                class="video-frame video-frame--portrait"
                 data-video-src="assets/defense-video.mp4"
                 data-video-poster="assets/defense-poster.jpg"
                 data-video-cap="Живая защита проекта EduPlatform AI на StudEXPO 2026"
                 data-cursor="ЗВУК ▶"
                 role="button"
                 tabindex="0"
-                aria-label="Смотреть защиту проекта EduPlatform AI со звуком"
+                aria-label="Смотреть защиту EduPlatform AI со звуком"
               >
                 <video
                   class="auto-video"
@@ -303,294 +235,241 @@
                   playsinline
                   preload="metadata"
                 ></video>
-                <div class="video-overlay-bar">
-                  <span class="v-play">▶</span>
-                  <div>
-                    <strong>Защита EduPlatform AI</strong>
-                    <span>Нажмите, чтобы открыть со звуком</span>
+                <div class="video-pill">
+                  <span>▶</span>
+                  <strong>Защита EduPlatform AI · со звуком</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 · 05 · 06 — RESTORED V3 PINNED HORIZONTAL PANORAMA ==================== -->
+      <section class="horizontal-wrap" id="horizontalWrap" data-chrome="dark">
+        <div class="horizontal-track" id="horizontalTrack">
+          <!-- WORLD 04: HACKATHON 2026 & STUDEXPO (VIDEO + WIDE PHOTO) -->
+          <div class="h-panel h-panel--04" id="ch-04" data-chapter="04" data-title="Хакатон и StudEXPO" data-chrome="dark">
+            <div class="h-inner">
+              <div class="h-top-bar">
+                <div>
+                  <p class="eyebrow eyebrow--gold">Командные соревнования</p>
+                  <h2 class="section-display">Хакатон 2026 <em>и StudEXPO</em></h2>
+                </div>
+                <span class="h-tag-line">Smart Campus · Международные выставки · Erasmus+</span>
+              </div>
+
+              <div class="h04-media">
+                <div
+                  class="video-frame video-frame--hpanel"
+                  data-video-src="assets/hackathon-2026.mp4"
+                  data-video-poster="assets/hackathon-poster.jpg"
+                  data-video-cap="Hackathon 2026 · Smart Campus"
+                  data-cursor="ЗВУК ▶"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Смотреть видео Hackathon 2026"
+                >
+                  <video
+                    class="auto-video"
+                    src="assets/hackathon-2026.mp4"
+                    poster="assets/hackathon-poster.jpg"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <div class="video-pill">
+                    <span>▶</span>
+                    <strong>Hackathon 2026 · Smart Campus</strong>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ==================== 05 · ХАКАТОН 2026 И STUDEXPO (ВИДЕО + ФОТО) ==================== -->
-      <section class="chapter ch-05" id="ch-05" data-chapter="05" data-title="Хакатон и StudEXPO" data-chrome="dark">
-        <div class="container">
-          <div class="ch05-head">
-            <div>
-              <p class="eyebrow eyebrow--gold">Соревнования и командная разработка</p>
-              <h2 class="section-display">
-                Хакатон 2026 <em>и StudEXPO</em>
-              </h2>
-            </div>
-            <p class="ch05-sub">
-              Студенты проверяют навыки в жёстких дедлайнах — от внутренних хакатонов Smart Campus до международных выставок и Erasmus+.
-            </p>
-          </div>
-
-          <div class="media-duo">
-            <!-- Real Hackathon 2026 Video (IMG_5391.MOV) -->
-            <div
-              class="video-card video-card--square"
-              data-video-src="assets/hackathon-2026.mp4"
-              data-video-poster="assets/hackathon-poster.jpg"
-              data-video-cap="Hackathon 2026 · Smart Campus — Инновационный колледж АйТи и бизнеса"
-              data-cursor="ЗВУК ▶"
-              role="button"
-              tabindex="0"
-              aria-label="Смотреть видео Hackathon 2026 со звуком"
-            >
-              <video
-                class="auto-video"
-                src="assets/hackathon-2026.mp4"
-                poster="assets/hackathon-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-              ></video>
-              <div class="video-overlay-bar">
-                <span class="v-play">▶</span>
-                <div>
-                  <strong>Hackathon 2026 · Smart Campus</strong>
-                  <span>Видео хакатона · открыть со звуком</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Real StudEXPO 2026 Team Photo (IMG_5069) -->
-            <figure
-              class="photo-card-feature"
-              data-zoom-src="assets/studexpo-team.jpg"
-              data-zoom-cap="Команда студентов и преподавателей ИНКАТиБ на международной выставке StudEXPO 2026"
-              data-cursor="ФОТО ↗"
-            >
-              <div class="curtain-mask curtain-mask--lg">
-                <img src="assets/studexpo-team.jpg" alt="Команда колледжа на международной выставке StudEXPO 2026" />
-              </div>
-              <figcaption>
-                <strong>StudEXPO 2026 · Международная выставка</strong>
-                <span>Студенты колледжа защищают свои IT-разработки на международной площадке</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 06 · ENGLISH DAY И РАБОЧИЙ АНГЛИЙСКИЙ (ВИДЕО + ФОТО) ==================== -->
-      <section class="chapter ch-06" id="ch-06" data-chapter="06" data-title="English Day" data-chrome="dark">
-        <div class="ch06-ribbons" aria-hidden="true">
-          <div class="ribbon ribbon--1">ENGLISH DAY · API · pull request · deployment · documentation · OpenStax</div>
-        </div>
-
-        <div class="container ch06-wrap">
-          <div class="ch06-head">
-            <div>
-              <p class="eyebrow eyebrow--gold">Рабочий язык разработчика</p>
-              <h2 class="section-display">
-                English Day <em>и IT-английский</em>
-              </h2>
-            </div>
-            <blockquote class="ch06-quote">
-              «Не “London is the capital”, а рабочий язык разработчика, документация и защита проектов на Demo Day»
-            </blockquote>
-          </div>
-
-          <div class="english-media-grid">
-            <!-- Real English Day Video (IMG_5374.MOV) -->
-            <div
-              class="video-card video-card--english"
-              data-video-src="assets/english-day.mp4"
-              data-video-poster="assets/english-day-poster.jpg"
-              data-video-cap="English Day в ИНКАТиБ — живые выступления и оценка жюри на английском"
-              data-cursor="ЗВУК ▶"
-              role="button"
-              tabindex="0"
-              aria-label="Смотреть видео English Day со звуком"
-            >
-              <video
-                class="auto-video"
-                src="assets/english-day.mp4"
-                poster="assets/english-day-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-              ></video>
-              <div class="video-overlay-bar">
-                <span class="v-play">▶</span>
-                <div>
-                  <strong>English Day · Живое видео</strong>
-                  <span>Жюри и выступления студентов · со звуком</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Two Real English Day Photos + Crisp Key Points -->
-            <div class="english-side">
-              <div class="english-photos">
                 <figure
-                  class="mini-shot"
-                  data-zoom-src="assets/english-day-poster.jpg"
-                  data-zoom-cap="Жюри и международные гости на English Day в ИНКАТиБ"
+                  class="h04-photo"
+                  data-zoom-src="assets/studexpo-team.jpg"
+                  data-zoom-cap="Команда ИНКАТиБ на международной выставке StudEXPO 2026"
                   data-cursor="ФОТО ↗"
                 >
-                  <div class="curtain-mask curtain-mask--sm">
-                    <img src="assets/english-day-poster.jpg" alt="Жюри на English Day в ИНКАТиБ" />
+                  <div class="h-photo-wrap">
+                    <img src="assets/studexpo-team.jpg" alt="Команда колледжа на StudEXPO 2026" class="pos-center" />
                   </div>
-                  <figcaption>Жюри и оценка на английском</figcaption>
+                  <figcaption>Команда колледжа на StudEXPO 2026</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- WORLD 05: ENGLISH DAY (VIDEO + 2 PROPER PORTRAIT PHOTOS + KINETIC RIBBONS) -->
+          <div class="h-panel h-panel--05" id="ch-05" data-chapter="05" data-title="English Day" data-chrome="dark">
+            <div class="ch05-ribbons" aria-hidden="true">
+              <div class="ribbon ribbon--1">ENGLISH DAY · API · pull request · deployment · OpenStax · Demo Day</div>
+              <div class="ribbon ribbon--2">Demo Day · OpenStax · documentation · deployment · API · ENGLISH DAY</div>
+            </div>
+
+            <div class="h-inner h05-inner">
+              <div class="h-top-bar">
+                <div>
+                  <p class="eyebrow eyebrow--gold">Рабочий язык IT</p>
+                  <h2 class="section-display">English <em>Day</em></h2>
+                </div>
+                <span class="h-tag-line">Защита на английском · Документация · OpenStax</span>
+              </div>
+
+              <div class="h05-gallery">
+                <div
+                  class="video-frame video-frame--hpanel"
+                  data-video-src="assets/english-day.mp4"
+                  data-video-poster="assets/english-day-poster.jpg"
+                  data-video-cap="English Day в ИНКАТиБ — живые выступления и жюри"
+                  data-cursor="ЗВУК ▶"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Смотреть видео English Day"
+                >
+                  <video
+                    class="auto-video"
+                    src="assets/english-day.mp4"
+                    poster="assets/english-day-poster.jpg"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <div class="video-pill">
+                    <span>▶</span>
+                    <strong>English Day · Видео со звуком</strong>
+                  </div>
+                </div>
+
+                <!-- Proper Vertical Portrait Frames — Full Faces Visible! -->
+                <figure
+                  class="portrait-shot"
+                  data-zoom-src="assets/english-day-poster.jpg"
+                  data-zoom-cap="Жюри и международные гости на English Day"
+                  data-cursor="ФОТО ↗"
+                >
+                  <div class="portrait-box-h">
+                    <img src="assets/english-day-poster.jpg" alt="Жюри English Day" class="pos-english-judge" />
+                  </div>
+                  <figcaption>Международное жюри</figcaption>
                 </figure>
 
                 <figure
-                  class="mini-shot"
+                  class="portrait-shot"
                   data-zoom-src="assets/english-day-photo.jpg"
                   data-zoom-cap="Участницы English Day в ИНКАТиБ"
                   data-cursor="ФОТО ↗"
                 >
-                  <div class="curtain-mask curtain-mask--sm">
-                    <img src="assets/english-day-photo.jpg" alt="Студенты на English Day" />
+                  <div class="portrait-box-h">
+                    <img src="assets/english-day-photo.jpg" alt="Студенты на English Day" class="pos-mid" />
                   </div>
-                  <figcaption>Практика живой речи</figcaption>
+                  <figcaption>Живая практика речи</figcaption>
                 </figure>
               </div>
+            </div>
+          </div>
 
-              <div class="english-facts">
+          <!-- WORLD 06: У КОЛЛЕДЖА ЕСТЬ БУДУЩЕЕ (3 PROPER PORTRAIT PHOTOS, MINIMAL TEXT) -->
+          <div class="h-panel h-panel--06" id="ch-06" data-chapter="06" data-title="Будущее колледжа" data-chrome="light">
+            <div class="h-inner">
+              <div class="h-top-bar">
                 <div>
-                  <strong>Документация и стек</strong>
-                  <span>API, pull request, deployment и международные курсы OpenStax.</span>
+                  <p class="eyebrow">Масштаб и перспективы</p>
+                  <h2 class="section-display">У колледжа <em>есть будущее</em></h2>
                 </div>
-                <div>
-                  <strong>Защита на английском</strong>
-                  <span>Регулярные English Day и презентации проектов на Demo Day.</span>
+                <div class="future-pills">
+                  <span>Зарубежные вузы и UBS</span>
+                  <span>Стартап-инкубатор</span>
+                  <span>Гранты талантам</span>
+                  <span>Спорт и волонтёрство</span>
                 </div>
+              </div>
+
+              <!-- 3 Vertical Portrait Cards — ZERO Chopped Heads! -->
+              <div class="h06-triptych">
+                <figure
+                  class="portrait-shot portrait-shot--darktext"
+                  data-zoom-src="assets/ubs-delegation.jpg"
+                  data-zoom-cap="Делегация студентов ИНКАТиБ в University of Business and Science"
+                  data-cursor="ФОТО ↗"
+                >
+                  <div class="portrait-box-h">
+                    <img src="assets/ubs-delegation.jpg" alt="Делегация ИНКАТиБ в UBS" class="pos-ubs" />
+                  </div>
+                  <figcaption>Визит в University of Business and Science</figcaption>
+                </figure>
+
+                <figure
+                  class="portrait-shot portrait-shot--darktext"
+                  data-zoom-src="assets/campus-facade.jpg"
+                  data-zoom-cap="Современный кампус ИНКАТиБ · IT RUN Academy"
+                  data-cursor="ФОТО ↗"
+                >
+                  <div class="portrait-box-h">
+                    <img src="assets/campus-facade.jpg" alt="Кампус колледжа ИНКАТиБ" class="pos-mid" />
+                  </div>
+                  <figcaption>Собственный кампус · г. Манас</figcaption>
+                </figure>
+
+                <figure
+                  class="portrait-shot portrait-shot--darktext"
+                  data-zoom-src="assets/ubs-wide.jpg"
+                  data-zoom-cap="Академический обмен и международный уровень"
+                  data-cursor="ФОТО ↗"
+                >
+                  <div class="portrait-box-h">
+                    <img src="assets/ubs-wide.jpg" alt="Студенты и наставники в UBS" class="pos-ubs" />
+                  </div>
+                  <figcaption>Выход на международный уровень</figcaption>
+                </figure>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 07 · У КОЛЛЕДЖА ЕСТЬ БУДУЩЕЕ (РОСТ, ВУЗЫ, КАМПУС) ==================== -->
-      <section class="chapter ch-07" id="ch-07" data-chapter="07" data-title="Будущее колледжа" data-chrome="light">
-        <div class="container">
-          <div class="ch07-head">
-            <div>
-              <p class="eyebrow">Вектор роста и масштаб</p>
-              <h2 class="section-display">
-                У колледжа <em>есть будущее</em>
-              </h2>
-            </div>
-            <p class="ch07-lead">
-              Мы строим не просто учебное заведение, а сильную точку роста молодых IT-специалистов и предпринимателей в регионе.
-            </p>
-          </div>
-
-          <div class="future-pillars">
-            <article class="future-card">
-              <span class="future-num">01</span>
-              <h3>Международный выход</h3>
-              <p>Признание диплома в вузах Кыргызстана и за рубежом, академические выезды (UBS), StudEXPO и Erasmus+.</p>
-            </article>
-            <article class="future-card">
-              <span class="future-num">02</span>
-              <h3>Стартап-инкубатор</h3>
-              <p>Микро-гранты, менторы и разработка собственных продуктов в FinTech, MedTech, AgriTech и GovTech с 1 курса.</p>
-            </article>
-            <article class="future-card">
-              <span class="future-num">03</span>
-              <h3>Отбор мотивированных</h3>
-              <p>Грантовые места и честная система скидок по баллам притягивают самых способных абитуриентов.</p>
-            </article>
-            <article class="future-card">
-              <span class="future-num">04</span>
-              <h3>Характер и культура</h3>
-              <p>Спартакиады, «весёлые старты» и социальные выезды помощи пожилым — формируем зрелых профессионалов.</p>
-            </article>
-          </div>
-
-          <!-- Real Photo Gallery Proving Scale & Real Campus -->
-          <div class="future-gallery">
-            <figure
-              class="future-shot"
-              data-zoom-src="assets/ubs-delegation.jpg"
-              data-zoom-cap="Академический визит студентов ИНКАТиБ в University of Business and Science"
-              data-cursor="ФОТО ↗"
-            >
-              <div class="curtain-mask curtain-mask--md">
-                <img src="assets/ubs-delegation.jpg" alt="Делегация колледжа в University of Business and Science" />
-              </div>
-              <figcaption>Визит в University of Business and Science</figcaption>
-            </figure>
-
-            <figure
-              class="future-shot"
-              data-zoom-src="assets/campus-facade.jpg"
-              data-zoom-cap="Современный кампус Инновационного колледжа АйТи и бизнеса (IT RUN Academy)"
-              data-cursor="ФОТО ↗"
-            >
-              <div class="curtain-mask curtain-mask--md">
-                <img src="assets/campus-facade.jpg" alt="Кампус колледжа ИНКАТиБ" />
-              </div>
-              <figcaption>Собственный современный кампус · г. Манас</figcaption>
-            </figure>
-
-            <figure
-              class="future-shot"
-              data-zoom-src="assets/ubs-wide.jpg"
-              data-zoom-cap="Студенты и наставники ИНКАТиБ на международной университетской площадке"
-              data-cursor="ФОТО ↗"
-            >
-              <div class="curtain-mask curtain-mask--md">
-                <img src="assets/ubs-wide.jpg" alt="Международный обмен опытом ИНКАТиБ" />
-              </div>
-              <figcaption>Прямой мост к зарубежным вузам</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 08 · ФИНАЛ И КОНТАКТЫ ==================== -->
-      <section class="chapter ch-08" id="ch-08" data-chapter="08" data-title="Контакты" data-chrome="dark">
-        <div class="ch08-backdrop">
+      <!-- ==================== 07 · БЛАГОДАРИМ ЗА ВНИМАНИЕ (EXECUTIVE CLOSING) ==================== -->
+      <section class="chapter ch-07" id="ch-07" data-chapter="07" data-title="Благодарим за внимание" data-chrome="dark">
+        <div class="ch07-backdrop">
           <img
             src="assets/campus-steps.jpg"
-            alt="Студенты и преподаватели у входа в колледж ИНКАТиБ"
+            alt="Коллектив и студенты Инновационного колледжа АйТи и бизнеса"
             id="finaleBgImg"
+            class="pos-center"
           />
-          <div class="ch08-shade"></div>
+          <div class="ch07-shade"></div>
         </div>
 
-        <div class="container ch08-content">
-          <div class="ch08-main">
-            <div class="ch08-badge">
+        <div class="container ch07-content">
+          <div class="ch07-main">
+            <div class="ch07-badge">
               <img src="assets/logo-globe.png" alt="Логотип ИНКАТиБ" />
-              <span>г. Манас, Кыргызстан</span>
+              <span>Инновационный колледж АйТи и бизнеса · г. Манас</span>
             </div>
 
-            <h2 class="ch08-title">
-              <span>Будущее</span>
-              <em>создаётся здесь</em>
+            <h2 class="ch07-title">
+              <span>Благодарим</span>
+              <em>за внимание</em>
             </h2>
 
-            <p class="ch08-invite">Инновационный колледж АйТи и бизнеса — ИНКАТиБ</p>
+            <p class="ch07-sub">Открыты к диалогу, стажировкам и совместным проектам</p>
 
-            <div class="ch08-links">
+            <div class="ch07-links">
               <a
                 href="https://www.instagram.com/innovative_college_it/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ch08-insta"
+                class="ch07-insta"
               >
                 <span>Instagram</span>
                 <strong>@innovative_college_it ↗</strong>
               </a>
-              <a href="#ch-01" class="ch08-top-link" id="backToTopLink">В режим ожидания ↑</a>
+              <a href="#ch-01" class="ch07-top-link" id="backToTopLink">В режим ожидания ↑</a>
             </div>
           </div>
 
-          <div class="ch08-qr">
+          <div class="ch07-qr">
             <img src="assets/instagram-qr.png" alt="QR-код Instagram @innovative_college_it" />
             <span>@innovative_college_it</span>
           </div>
@@ -598,7 +477,7 @@
       </section>
     </main>
 
-    <!-- Fullscreen Cinema Lightbox for All 3 Videos (with Sound) & Photos -->
+    <!-- Fullscreen Cinema Lightbox -->
     <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр медиа">
       <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
       <div class="lightbox-inner">
@@ -608,7 +487,6 @@
       </div>
     </div>
 
-    <!-- Lenis + GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
